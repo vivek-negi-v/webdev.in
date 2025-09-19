@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Day 03 Notes</title>
+</head>
+
+<body>
+    <header>
+        <h1>Web Dev.in</h1>
+
+        <ul>
+            <li><a href="./homepage.html">HomePage</a></li>
+            <li><a href="./content.html">Content</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./socialmedia.html">Social</a></li>
+            <li><a href="./Future.html">Future</a></li>
+        </ul>
+        <h2>Welcome to Content Page.</h2>
+        <table>
+            <tr>
+                <td><a href="./html">Html</a></td>
+                <td><a href="./html2">Page2</a></td>
+                <td><a href="./html3.html">Page3</a></td>
+                <td><a href="./Forms in HTML.pdf">Watch pdf1</a></td>
+                <td><a href="./HTML Day03.pdf">Watch pdf2</a></td>
+                <td><a href="./HTML MEDIA.pdf">Watch pdf3</a></td>
+            </tr>
+        </table>
+    </header>
+    <hr>
+    <main>
+        <h1>HTML Day02</h1>
+
+        <h2>Step 1: The First Principle (The Fundamental Truth)</h2>
+        <p>The most fundamental truth is this: A website is not one single file.</p>
+        <p>It's a collection of different files (HTML, CSS, JavaScript, images, videos, fonts) that all need to work
+            together. These files are organized into folders, just like documents on your computer.</p>
+
+        <h2>Step 2: The Core Problem</h2>
+        <p>Now we have a core problem: If your <code>index.html</code> file needs to display an image named
+            <code>logo.png</code>, how does the HTML file tell the browser where to find <code>logo.png</code>?</p>
+
+        <p>You can't just say <code>src="logo.png"</code> and expect it to work every time. What if the logo is in an
+            <code>images</code> folder? What if it's on a completely different website?</p>
+
+        <p>The browser needs an exact, unambiguous address to locate the file. A file path is that address.</p>
+
+        <h2>A) Relative File Paths (The Most Important for Your Projects)</h2>
+        <p>A relative file path gives directions to a file. You will use this 99% of the time for linking your own files
+            together (images, CSS, other HTML pages), starting from the location of the file you are currently in.</p>
+
+        <pre>
+my-website/
+├── index.html
+├── about.html
+│   ├── images/
+│   │   ├── logo.png
+│   │   └── hero.jpg
+│   └── pages/
+│       ├── contact.html
+│       └── terms.html
+</pre>
+
+        <h3>Scenario 1: Linking to a file in the SAME folder</h3>
+        <p>You are in <code>index.html</code> and want to link to <code>about.html</code>. They are neighbors in the
+            same folder.</p>
+        <pre>&lt;a href="about.html"&gt;About Us&lt;/a&gt;</pre>
+
+        <h3>Scenario 2: Linking to a file in a SUB-FOLDER (Going Down)</h3>
+        <p>You are in <code>index.html</code> and want to display <code>logo.png</code> from the images folder.</p>
+        <pre>&lt;img src="images/logo.png" alt="My Website Logo"&gt;</pre>
+
+        <h3>Scenario 3: Linking to a file in a PARENT FOLDER (Going Up)</h3>
+        <p>You are in <code>contact.html</code> (inside pages/) and want to display <code>logo.png</code> (inside
+            images/).</p>
+        <pre>&lt;img src="../images/logo.png" alt="My Website Logo"&gt;</pre>
+
+        <h2>B) Absolute File Paths</h2>
+        <p>An absolute file path gives the full, complete URL to a resource on the web. It starts with http:// or
+            https://.</p>
+
+        <p>When to use it:</p>
+        <ul>
+            <li>Linking to another website</li>
+            <li>Using a font from Google Fonts</li>
+            <li>Using an image from an image-hosting service</li>
+        </ul>
+
+        <pre>&lt;a href="https://www.google.com"&gt;Search on Google&lt;/a&gt;</pre>
+        <pre>&lt;img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Html5_logo_and_wordmark.svg" alt="HTML5 Logo"&gt;</pre>
+
+        <p><b>Important:</b> Never use local absolute paths like
+            <code>src="C:/Users/Arjun/Desktop/my-website/images/logo.png"</code>. They only work on your own computer,
+            not on a server.</p>
+        <h2>Absolute Path in Windows</h2>
+        <p>The Windows file system is organized into separate drives, each identified by a letter (like C:, D:, etc.).
+        </p>
+
+        <ul>
+            <li><b>Starting Point (Root):</b> always starts with a drive letter followed by a colon and backslash (C:\)
+            </li>
+            <li><b>Directory Separator:</b> backslash (\)</li>
+        </ul>
+
+        <p>Example:</p>
+        <pre>C:\Users\JohnDoe\Documents\report.docx</pre>
+
+        <p>Breakdown:</p>
+        <ul>
+            <li>C:\ → Start at the root of the C drive</li>
+            <li>Users → Go into the "Users" folder</li>
+            <li>JohnDoe → Go into that user’s folder</li>
+            <li>Documents → Go into the Documents folder</li>
+            <li>report.docx → The file itself</li>
+        </ul>
+
+        <h2>Absolute Path in macOS (and Linux)</h2>
+        <p>The macOS/Linux system does not use drive letters. It has a single, unified file system.</p>
+
+        <ul>
+            <li><b>Starting Point (Root):</b> single forward slash (/)</li>
+            <li><b>Directory Separator:</b> forward slash (/)</li>
+        </ul>
+
+        <p>Example:</p>
+        <pre>/Users/johndoe/Documents/report.docx</pre>
+
+        <p>Breakdown:</p>
+        <ul>
+            <li>/ → Root of the entire file system</li>
+            <li>Users → Go into Users directory</li>
+            <li>johndoe → The user’s folder</li>
+            <li>Documents → Go into Documents</li>
+            <li>report.docx → The file</li>
+        </ul>
+
+        <h2>Summary of Key Differences</h2>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Feature</th>
+                <th>Windows</th>
+                <th>macOS/Linux</th>
+            </tr>
+            <tr>
+                <td>Starting Point</td>
+                <td>Drive Letter (C:\)</td>
+                <td>Single forward slash (/)</td>
+            </tr>
+            <tr>
+                <td>Directory Separator</td>
+                <td>Backslash (\)</td>
+                <td>Forward Slash (/)</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h2>HTML Boilerplate Code</h2>
+        <p>Every HTML file should start with boilerplate code:</p>
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <p>This boilerplate ensures:</p>
+        <ul>
+            <li><b>&lt;!DOCTYPE html&gt;:</b> Tells browser to use latest HTML standard</li>
+            <li><b>&lt;html lang="en"&gt;:</b> Declares the language of the page</li>
+            <li><b>&lt;meta charset="UTF-8"&gt;:</b> Ensures proper character encoding</li>
+            <li><b>&lt;meta name="viewport"&gt;:</b> Makes site responsive on mobile</li>
+            <li><b>&lt;title&gt;:</b> Sets page title in browser tab</li>
+            <li><b>&lt;body&gt;:</b> Holds visible content</li>
+        </ul>
+
+        <h2>Why Boilerplate Matters</h2>
+        <p>Browsers are forgiving and can render pages even without boilerplate. But omitting it can cause problems:</p>
+        <ul>
+            <li><b>Unpredictable Rendering:</b> Without <code>&lt;!DOCTYPE html&gt;</code>, browsers enter Quirks Mode
+            </li>
+            <li><b>Broken Characters:</b> Without UTF-8 encoding, special characters may not display properly</li>
+            <li><b>Bad Mobile Experience:</b> Without viewport meta, pages are unreadable on phones</li>
+            <li><b>Poor SEO & Accessibility:</b> Search engines and screen readers rely on boilerplate tags</li>
+        </ul>
+
+        <p>Conclusion: Boilerplate is like a strong foundation for your website, ensuring consistency across all
+            browsers and devices.</p>
+        <h2>Multipage Website</h2>
+        <p>The fundamental truth is that complex information is almost never presented on a single, infinitely long
+            page. We naturally break information into distinct, self-contained topics.</p>
+
+        <p>A multi-page website is the digital equivalent of this. For example, a company website may have:</p>
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Services</li>
+            <li>Contact</li>
+        </ul>
+
+        <h3>The Core Problem</h3>
+        <p>We need a way to create these distinct topic pages and, most importantly, a way for a user to navigate
+            between them seamlessly.</p>
+
+        <h3>The Solution</h3>
+        <ol>
+            <li><b>Consistent Structure:</b> All pages should share the same header and footer so users know they are
+                still on the same website.</li>
+            <li><b>Navigation Menu:</b> Use the <code>&lt;a&gt;</code> tag to create reliable links between pages.</li>
+        </ol>
+
+        <hr>
+
+        <h2>1. The &lt;div&gt; (Generic Box)</h2>
+        <p>The &lt;div&gt; element groups different elements together into a single unit.</p>
+        <p>Example without div:</p>
+        <pre>
+&lt;img src="avatar.png"&gt;
+&lt;h2&gt;Arjun Kumar&lt;/h2&gt;
+&lt;p&gt;Loves to code and teach HTML.&lt;/p&gt;
+</pre>
+
+        <p>Example with div:</p>
+        <pre>
+&lt;div&gt;
+  &lt;img src="avatar.png"&gt;
+  &lt;h2&gt;Arjun Kumar&lt;/h2&gt;
+  &lt;p&gt;Loves to code and teach HTML.&lt;/p&gt;
+&lt;/div&gt;
+</pre>
+
+        <hr>
+
+        <h2>2. class and id (Labels for Boxes)</h2>
+        <p>Once we have multiple &lt;div&gt; elements, we need a way to identify them for styling or scripting. We use
+            <b>id</b> and <b>class</b> attributes.</p>
+
+        <ul>
+            <li><b>id:</b> Unique identifier for one specific element on the page (like Aadhaar number).</li>
+            <li><b>class:</b> Reusable label for multiple elements (like job titles).</li>
+        </ul>
+
+        <p>Example:</p>
+        <pre>
+&lt;div id="main-header"&gt;...&lt;/div&gt;
+
+&lt;div id="featured-profile" class="profile-card"&gt;...&lt;/div&gt;
+
+&lt;div class="profile-card"&gt;...&lt;/div&gt;
+&lt;div class="profile-card"&gt;...&lt;/div&gt;
+</pre>
+
+        <p>In CSS:</p>
+        <pre>
+#main-header { ... }        /* Selects element with id="main-header" */
+.profile-card { ... }       /* Selects ALL with class="profile-card" */
+#featured-profile { ... }   /* Selects only the featured profile */
+</pre>
+
+        <hr>
+
+        <h2>3. The &lt;span&gt; (Inline Highlighter)</h2>
+        <p>&lt;span&gt; is like &lt;div&gt;, but inline. It does not break the line, just wraps a piece of text.</p>
+
+        <p>Example:</p>
+        <pre>
+&lt;p&gt;This is very &lt;span class="highlight"&gt;important&lt;/span&gt; information.&lt;/p&gt;
+</pre>
+
+        <p>Use case: highlight a single word inside a paragraph.</p>
+
+        <hr>
+
+        <h2>Semantic Tags</h2>
+        <ul>
+            <li><b>&lt;header&gt;:</b> Introductory content at the top (logo, navigation, heading).</li>
+            <li><b>&lt;footer&gt;:</b> Closing content at the bottom (contact, copyright).</li>
+            <li><b>&lt;main&gt;:</b> Defines the unique, main content of the page (only one per page).</li>
+        </ul>
+
+        <hr>
+
+        <p><b>Conclusion:</b> These structures (&lt;div&gt;, class/id, &lt;span&gt;, and semantic tags) help organize
+            content, improve styling control, and make your website accessible and professional.</p>
+    </main>
+    <hr>
+    <footer>
+        <h3>For further info</h3>
+        <p>please visit the contact Page to connect with me.</p>
+        <p>all &copy copyright belongs to viveknegi.</p>
+        <p>Thanks for visting Web dev.in</p>
+    </footer>
+</body>
+
+</html>
